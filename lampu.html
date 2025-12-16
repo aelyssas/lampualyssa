@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Lampu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0f0f0;
+        }
+        .lamp-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px;
+        }
+        .lamp-wire {
+            width: 4px;
+            height: 100px;
+            background-color: #333;
+            margin: 0 auto 10px;
+            border-radius: 2px;
+        }
+        .lamp-bulb {
+            width: 100px;
+            height: 100px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .lamp-bulb.on {
+            background-color: #ffff99;
+            box-shadow: 0 0 50px #ffff99, 0 0 100px #ffff99, 0 0 150px #ffff99;
+        }
+        .lamp-base {
+            width: 60px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 10px;
+            margin: 10px auto 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulasi Lampu</h1>
+    <div class="lamp-container">
+        <div class="lamp-wire"></div>
+        <div class="lamp-bulb" id="lampu"></div>
+        <div class="lamp-base"></div>
+    </div>
+    <button id="toggleButton">Toggle Lampu</button>
+
+    <script>
+        const lampu = document.getElementById('lampu');
+        const toggleButton = document.getElementById('toggleButton');
+        let isOn = false;
+
+        toggleButton.addEventListener('click', () => {
+            isOn = !isOn;
+            if (isOn) {
+                lampu.classList.add('on');
+                toggleButton.textContent = 'Matikan Lampu';
+            } else {
+                lampu.classList.remove('on');
+                toggleButton.textContent = 'Hidupkan Lampu';
+            }
+        });
+    </script>
+</body>
+</html>
